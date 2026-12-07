@@ -309,28 +309,42 @@ export default function HomePage() {
       </Section>
 
       <Section>
-        <Reveal>
-          <Eyebrow>{coaching.executive.label}</Eyebrow>
-          <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
-            Executive coaching for companies
-          </h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
-            {coaching.executive.body}
-          </p>
-        </Reveal>
-        <ul className="mt-8 max-w-3xl space-y-4">
-          {coaching.executive.points.map((point) => (
-            <Reveal key={point.slice(0, 32)}>
-              <li className="border-l-2 border-sage pl-4 text-base leading-relaxed text-muted">
-                {point}
-              </li>
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+          <div>
+            <Reveal>
+              <Eyebrow>{coaching.executive.label}</Eyebrow>
+              <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
+                Executive coaching for companies
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
+                {coaching.executive.body}
+              </p>
             </Reveal>
-          ))}
-        </ul>
-        <div className="mt-10">
-          <Button href="#contact" variant="secondary">
-            Request a quote
-          </Button>
+            <ul className="mt-8 space-y-4">
+              {coaching.executive.points.map((point) => (
+                <Reveal key={point.slice(0, 32)}>
+                  <li className="border-l-2 border-sage pl-4 text-base leading-relaxed text-muted">
+                    {point}
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
+            <div className="mt-10">
+              <Button href="#contact" variant="secondary">
+                Request a quote
+              </Button>
+            </div>
+          </div>
+          <Reveal delayMs={100}>
+            <AnimatedImage
+              src="/images/executive.jpg"
+              alt="Executive coaching conversation in natural light"
+              fill
+              className="object-cover"
+              wrapperClassName="relative aspect-[4/5] rounded-sm md:aspect-[4/5]"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </Reveal>
         </div>
       </Section>
 
