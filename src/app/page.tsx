@@ -211,7 +211,7 @@ export default function HomePage() {
       </Section>
 
       <Section>
-        <div className="grid items-end gap-8 md:grid-cols-[1fr_auto]">
+        <div className="grid items-end gap-8 md:grid-cols-[1fr_minmax(280px,360px)] md:gap-12 lg:grid-cols-[1fr_minmax(320px,420px)]">
           <Reveal>
             <Eyebrow>Framework</Eyebrow>
             <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
@@ -227,8 +227,8 @@ export default function HomePage() {
               alt="Desert sunset silhouette"
               fill
               className="object-cover"
-              wrapperClassName="relative hidden h-40 w-56 overflow-hidden rounded-sm md:block"
-              sizes="224px"
+              wrapperClassName="relative hidden aspect-[4/3] w-full overflow-hidden rounded-sm md:block"
+              sizes="(max-width: 1024px) 360px, 420px"
             />
           </Reveal>
         </div>
@@ -402,15 +402,15 @@ export default function HomePage() {
 
       {/* Book */}
       <Section id="book" className="scroll-mt-header">
-        <div className="grid items-center gap-10 md:grid-cols-[280px_1fr] md:gap-16">
+        <div className="grid items-center gap-10 md:grid-cols-[minmax(320px,380px)_1fr] md:gap-16 lg:grid-cols-[minmax(360px,440px)_1fr]">
           <Reveal>
             <AnimatedImage
               src="/images/book-cover.jpg"
               alt="Competent Leaders book cover"
               fill
               className="object-cover"
-              wrapperClassName="relative mx-auto aspect-[384/495] w-full max-w-[280px] rounded-sm shadow-[0_30px_70px_-35px_rgba(15,28,46,0.55)]"
-              sizes="280px"
+              wrapperClassName="relative mx-auto aspect-[384/495] w-full max-w-[320px] rounded-sm shadow-[0_30px_70px_-35px_rgba(15,28,46,0.55)] md:max-w-none"
+              sizes="(max-width: 768px) 320px, 440px"
             />
           </Reveal>
           <Reveal delayMs={100}>
