@@ -34,6 +34,14 @@ export const hero = {
     '"A journey of a thousand miles begins with a single step" (Lao Tzu). That is all you have to do today.',
 } as const;
 
+export const credentials = [
+  "ICF",
+  "Gallup Strengths",
+  "HeartMath",
+  "10,000+ hours",
+  "50+ countries",
+] as const;
+
 export const about = {
   whoIAm: {
     title: "Who I Am",

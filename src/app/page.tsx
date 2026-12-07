@@ -1,6 +1,7 @@
 import { AnimatedImage } from "@/components/AnimatedImage";
 import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
+import { CredentialsStrip } from "@/components/CredentialsStrip";
 import { DnaJourney } from "@/components/DnaJourney";
 import { Reveal } from "@/components/Reveal";
 import { Eyebrow, Section } from "@/components/Section";
@@ -87,6 +88,9 @@ export default function HomePage() {
             </div>
           </Reveal>
         </div>
+        <Reveal delayMs={80}>
+          <CredentialsStrip />
+        </Reveal>
       </Section>
 
       <Section tone="stone">
@@ -137,10 +141,10 @@ export default function HomePage() {
       <Section id="method" className="scroll-mt-header">
         <Reveal>
           <Eyebrow>Dhe Way®</Eyebrow>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl text-ink md:text-4xl">
+          <h2 className="mt-3 max-w-5xl font-display text-3xl text-ink md:text-4xl">
             The method
           </h2>
-          <p className="mt-4 max-w-2xl text-muted">
+          <p className="mt-4 max-w-5xl text-muted">
             A multidisciplinary coaching system developed through years of
             practice, research, and teaching — copyrighted in 2020.
           </p>
@@ -174,32 +178,36 @@ export default function HomePage() {
       </Section>
 
       <Section tone="stone">
-        <Reveal>
-          <Eyebrow>{method.livingBestLife.eyebrow}</Eyebrow>
-          <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
-            {method.livingBestLife.title}
-          </h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
-            {method.livingBestLife.intro}
-          </p>
-        </Reveal>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {method.livingBestLife.areas.map((area, index) => (
-            <Reveal key={area} delayMs={index * 50}>
-              <div className="border-l-2 border-sage bg-paper/70 px-5 py-4">
-                <p className="font-display text-xl text-ink">{area}</p>
-              </div>
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 lg:items-start">
+          <div>
+            <Reveal>
+              <Eyebrow>{method.livingBestLife.eyebrow}</Eyebrow>
+              <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
+                {method.livingBestLife.title}
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
+                {method.livingBestLife.intro}
+              </p>
             </Reveal>
-          ))}
+            <Reveal>
+              <p className="mt-6 text-base leading-relaxed text-muted">
+                {method.livingBestLife.framing}
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-muted">
+                {method.livingBestLife.certification}
+              </p>
+            </Reveal>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {method.livingBestLife.areas.map((area, index) => (
+              <Reveal key={area} delayMs={index * 50}>
+                <div className="border-l-2 border-sage bg-paper/70 px-5 py-4">
+                  <p className="font-display text-xl text-ink">{area}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
-        <Reveal>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted">
-            {method.livingBestLife.framing}
-          </p>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
-            {method.livingBestLife.certification}
-          </p>
-        </Reveal>
       </Section>
 
       <Section>
@@ -267,10 +275,13 @@ export default function HomePage() {
           <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
             {coaching.individual.title}
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
+          <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
             {coaching.individual.body}
           </p>
           <p className="mt-3 text-sm text-muted">{coaching.individual.promoNote}</p>
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            {coaching.individual.extra}
+          </p>
         </Reveal>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -300,12 +311,6 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted">
-            {coaching.individual.extra}
-          </p>
-        </Reveal>
       </Section>
 
       <Section>

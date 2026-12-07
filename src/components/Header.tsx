@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/content";
 
@@ -49,10 +48,10 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+      className={`sticky top-0 z-50 border-b motion-reduce:transition-none transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
         scrolled
-          ? "border-ink/10 bg-paper/90 backdrop-blur-md"
-          : "border-transparent bg-paper/70 backdrop-blur-sm"
+          ? "border-ink/15 bg-paper/95 shadow-[0_8px_30px_-18px_rgba(15,28,46,0.35)] backdrop-blur-xl"
+          : "border-transparent bg-paper/70 shadow-none backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">

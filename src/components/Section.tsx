@@ -20,8 +20,14 @@ export function Section({
   tone = "paper",
 }: SectionProps) {
   return (
-    <section id={id} className={`py-16 md:py-24 ${tones[tone]} ${className}`}>
-      <div className="mx-auto max-w-6xl px-5 md:px-8">{children}</div>
+    <section
+      id={id}
+      className={`section-surface relative border-t border-ink/5 py-16 md:py-24 ${tones[tone]} ${className}`}
+      data-tone={tone}
+    >
+      <div className="relative z-[1] mx-auto max-w-6xl px-5 md:px-8">
+        {children}
+      </div>
     </section>
   );
 }

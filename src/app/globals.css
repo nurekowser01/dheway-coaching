@@ -134,3 +134,23 @@ body {
 .scroll-mt-header {
   scroll-margin-top: 5.5rem;
 }
+
+.section-surface[data-tone="paper"]::before,
+.section-surface[data-tone="stone"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+
+.section-surface[data-tone="ink"] {
+  border-color: color-mix(in srgb, white 10%, transparent);
+}
+
+.section-surface:first-of-type {
+  border-top-color: transparent;
+}
