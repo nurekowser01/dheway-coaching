@@ -90,39 +90,45 @@ export default function HomePage() {
       </Section>
 
       <Section tone="stone">
-        <Reveal>
-          <Eyebrow>Origin</Eyebrow>
-          <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
-            {about.whyIDoIt.title}
-          </h2>
-        </Reveal>
-        <div className="mt-8 max-w-3xl space-y-5">
-          {about.whyIDoIt.paragraphs.map((paragraph) => (
-            <Reveal key={paragraph.slice(0, 24)}>
-              <p className="text-base leading-relaxed text-muted md:text-lg">
-                {paragraph}
-              </p>
+        <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+          <div>
+            <Reveal>
+              <Eyebrow>Origin</Eyebrow>
+              <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
+                {about.whyIDoIt.title}
+              </h2>
             </Reveal>
-          ))}
-        </div>
-        <div className="mt-10 max-w-3xl space-y-5">
-          <Reveal>
-            <Eyebrow>Commitment</Eyebrow>
-            <h3 className="mt-3 font-display text-2xl text-ink md:text-3xl">
-              {about.workWithMe.title}
-            </h3>
-          </Reveal>
-          {about.workWithMe.paragraphs.map((paragraph) => (
-            <Reveal key={paragraph.slice(0, 24)}>
-              <p className="text-base leading-relaxed text-muted md:text-lg">
-                {paragraph}
-              </p>
+            <div className="mt-8 space-y-5">
+              {about.whyIDoIt.paragraphs.map((paragraph) => (
+                <Reveal key={paragraph.slice(0, 24)}>
+                  <p className="text-base leading-relaxed text-muted md:text-lg">
+                    {paragraph}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+          <div>
+            <Reveal>
+              <Eyebrow>Commitment</Eyebrow>
+              <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
+                {about.workWithMe.title}
+              </h2>
             </Reveal>
-          ))}
-          <div className="pt-2">
-            <Button href="#contact" variant="secondary">
-              Start a conversation
-            </Button>
+            <div className="mt-8 space-y-5">
+              {about.workWithMe.paragraphs.map((paragraph) => (
+                <Reveal key={paragraph.slice(0, 24)}>
+                  <p className="text-base leading-relaxed text-muted md:text-lg">
+                    {paragraph}
+                  </p>
+                </Reveal>
+              ))}
+              <div className="pt-2">
+                <Button href="#contact" variant="secondary">
+                  Start a conversation
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </Section>
