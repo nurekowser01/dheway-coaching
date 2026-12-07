@@ -38,26 +38,25 @@ export const about = {
   whoIAm: {
     title: "Who I Am",
     paragraphs: [
-      "I am a life coach, executive/business coach, and spiritual coach, with more than 30 years of experience. I currently live in Denver, CO, US. I have a bachelor's degree in Ecology (University of Palermo and University of Granada) and a PhD in Economic and Business Anthropology (University of Florence), with research conducted in the USA.",
-      'I am certified by the International Coaching Federation (ICF), Gallup Global Strengths, and HeartMath. I did not let "school" and certifications get in the way of my "education."',
-      "I am a global citizen who has lived, studied, and worked in more than 50 countries, collaborating with companies, business schools, institutes, governmental initiatives, and the United Nations. I am fluent in English, Spanish, and Italian, and I am learning French and Portuguese.",
-      "My passions include cooking natural foods, energy work, and ancient civilizations. I love hiking and beaches, and quality time with my partner and friends. I work remotely with individuals, teams, and organizations in the US and globally.",
-      "I draw on proven best practices from sciences, traditions, and cultures. Elders named me Edge Walker after a ceremony — and that name is now part of my legal name.",
+      'I am a life coach, executive/business coach, and spiritual coach, with more than 30 years of experience. I currently live in Denver, CO, US. I have a bachelor’s degree in Ecology (University of Palermo, Italy and University of Granada, Spain), a PhD in Economic and Business Anthropology (University of Florence, Italy, research conducted in USA), and a few coaching certifications (ICF, Gallup Global Strengths, and HeartMath). I did not let "school" and certifications get in the way of my "education".',
+      "I am a global citizen. I have either been, lived, traveled, conducted business and research, or worked in more than 50 countries. I have worked with companies, business schools, institutes of management, governmental initiatives, and the United Nations. I am passionate about cooking natural foods, doing energy work, and learning about ancient civilizations. I am fluent in English, Spanish, and Italian (I am learning French and Portuguese). I love spending quality time with my significant other, friends, hiking in nature, and hanging out in the most beautiful beaches of the planet. I work with individuals, teams, and organizations in the US and across the globe. My work is done 100% remotely.",
+      "I share proven best practices from different sciences, traditions, and cultures to empower people to live their best life — while they develop both as professionals and as human beings. My personal brand is made of seven elements: business, coaching, global, intercultural, storytelling, healing, and spirituality. I was called Edge Walker — my spiritual name — by a circle of elders after a ceremony. Now, it is part of my legal name. Thanks for learning about me.",
     ],
   },
   whyIDoIt: {
     title: "Why I Do It",
     paragraphs: [
-      "I was born in a little town near Venice and moved to Sicily when I was 4 years old. Those were the years in which the Italian government was at war with the mafia. That atmosphere of constant tension, combined with my parents splitting and a difficult schooling experience, led to illness and suffering — and eventually to healing through holistic and indigenous paths.",
-      "That journey became a calling: to help others stop suffering and surviving, and start thriving — and to contribute to healthier relationships, communities, and our relationship with the planet.",
-      "I work with individuals, couples, groups, and organizations.",
+      "I was born in a little town near Venice and moved to Sicily when I was 4 years old. Those were the years in which the Italian government was at war with the mafia. That atmosphere of constant tension, combined with my parents splitting up, and also not having the best teachers in school, after years, made me sad, depressed, and scared. Eventually I got sick and started to experience intense pain in my life: in my body, mind, heart, spirit, and culture. I have been suffering for many years in different ways, before I was able to find the light again.",
+      "It was only through many years of massive practice of holistic therapies and indigenous paths that I slowly started to “face” myself and reversed the health/illness wheel in my life and started to open up my heart again and feel emotions, to recover my mental sanity, as well as my physical strength, and at the same time grow spiritually. At a certain point, I felt called helping others by sharing and teaching what I had learned. I keep myself whole despite living in a fragmented reality.",
+      "Today, while I continue my healing, I am grateful that I get to use all that I have learned to bring growth, success, and fulfillment to the people, teams, and organizations that experience challenges and want to improve, succeed, and thrive. I believe in using my talents to help more and more people so that I can give my contribution to the wellness and evolution of our species, to all our relationships, and the planet as a whole. I love working with individuals, couples, groups & organizations.",
     ],
   },
   workWithMe: {
     title: "Work With Me",
     paragraphs: [
-      "To work with me, you must sincerely want to change your life — a desire to stop suffering and surviving, and start thriving. I am not a therapist. To work with me you must decide to get serious about transformation.",
-      "Spirituality is welcome but optional, and it is framed in a non-religious way. I also lead retreats: 5-day experiences for up to 10 people, in Italy or other summer locations. Participants must work with me for a full year first. Retreats are also available for teams and organizations.",
+      "To work with me, you must sincerely want to change your life. Having a desire to stop suffering and surviving, and start thriving. I am not a therapist. To work with me you must decide to get serious about your life. You started to ask yourself questions about your life purpose and about parts of you that you feel have not been developed nor explored. You feel unfulfilled and want to get your life in order. You want to get better at living life and want to have a prosperous one. Ideally, you also want to use your talents to help others, to help the planet.",
+      "To work with me you don't need to be religious nor even spiritual. The pieces of work in Dhe Way® that relate to spirituality simply refer to your deepest and intimate sphere of who you are; it does not have to be called God or anything that you do not believe in or that makes you feel uncomfortable. I meet and work with who you are and your whole world.",
+      "To work with me through longer and more intense seminars (full immersion), I also lead Dhe Way® retreats for people who precisely want to go deeper and faster into the work. Retreats are intensive formats of work (5 days) in groups (no more than 10 people) in Italy or in other locations during summer time. You must work a whole year with me before joining a retreat, so that you can be familiar and fluent enough in doing the group practices. Dhe Way® retreats are also available to teams and organizations.",
     ],
   },
 } as const;
@@ -65,14 +64,14 @@ export const about = {
 export const method = {
   whatIDo: {
     title: "What I Do",
-    body: "As a coach, I empower individuals, teams, and organizations to live their best life and career. I use a multidisciplinary methodology that combines approaches from different sciences, traditions, and cultures — creating breakthroughs with clarity, love, and firmness across relationships, health, wealth, work, enjoyment, and spirituality.",
+    body: "As a coach, I empower individuals, teams, and organizations to live their best life and career. I use a multidisciplinary methodology that combines approaches from different sciences, traditions, and cultures in order to match people’s personal learning style, personality, and their objectives. The empowerment techniques used in Dhe Way® methodology help people discover their potential, their best resources and talents in order to develop them for long lasting success in all areas of life (relationships, health, wealth, work, enjoyment, spirituality). I create and hold space for deep breakthroughs that speed up the transformational process. I accompany people in their transitions with clarity, love, and firmness.",
     disciplines:
-      "The work draws on anthropology, psychology, neuroscience, ecology, systems thinking, leadership, mindfulness, shamanism, Buddhism, and spirituality — aligned with a paradigm of the heart (love).",
+      "Throughout the years, I have been observing, studying, researching, and practicing many different disciplines, approaches, and schools of thought (anthropology, biology, neuroscience, positive psychology, archetypes, quantum physics, systems thinking, business, leadership, holistic therapies, mindfulness, emotional intelligence, shamanism, Buddhism, indigenous and tribal paths, and different forms of spirituality). I have been learning and experimenting on myself before working with others. I realized that there are effective convergences among all of these Ways, and I deepened those connections to create Dhe Way®. Above all, Dhe Way® is in alignment with the paradigm of heart (love), and is based on my genuine intention to help people and, by doing so, help the Earth.",
   },
   howIDoIt: {
     title: "How I Do It",
     intro:
-      "Dhe Way® Coaching DNA is what makes the Dhe Way® system unique — its references, methodology, and effectiveness. This DNA has not been created by artificial intelligence; it was developed through years of practice, research, and teaching.",
+      "Dhe Way® Coaching DNA is what makes the Dhe Way® system unique and what explains its references, methodology, and effectiveness. This DNA has not been created by artificial intelligence, nor has the coaching experience that comes from it. There are ten elements that constitute its DNA. They are all related to one another and they give Dhe Way® its rigour, depth, and power. What I use in practice when I coach people comes from these 10 elements:",
     dna: [
       { title: "Research", detail: "Grounded in ongoing inquiry and evidence from practice." },
       { title: "Science", detail: "Newtonian and quantum perspectives on how change happens." },

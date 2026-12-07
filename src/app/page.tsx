@@ -59,7 +59,7 @@ export default function HomePage() {
 
       {/* About */}
       <Section id="about" className="scroll-mt-header">
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+        <div className="grid items-end gap-10 md:grid-cols-[minmax(0,320px)_1fr] md:gap-14">
           <Reveal>
             <AnimatedImage
               src="/images/headshot.jpg"
@@ -67,7 +67,7 @@ export default function HomePage() {
               fill
               className="object-cover"
               wrapperClassName="relative aspect-[4/5] rounded-sm"
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes="(max-width: 768px) 100vw, 320px"
             />
           </Reveal>
           <Reveal delayMs={120}>
@@ -75,17 +75,16 @@ export default function HomePage() {
             <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
               {about.whoIAm.title}
             </h2>
-            <div className="mt-5 space-y-4">
-              {about.whoIAm.paragraphs.slice(0, 3).map((paragraph) => (
-                <p
-                  key={paragraph.slice(0, 28)}
-                  className="text-base leading-relaxed text-muted md:text-lg"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
           </Reveal>
+        </div>
+        <div className="mt-8 max-w-5xl space-y-5">
+          {about.whoIAm.paragraphs.map((paragraph) => (
+            <Reveal key={paragraph.slice(0, 28)}>
+              <p className="text-base leading-relaxed text-muted md:text-lg">
+                {paragraph}
+              </p>
+            </Reveal>
+          ))}
         </div>
       </Section>
 
@@ -96,7 +95,7 @@ export default function HomePage() {
             {about.whyIDoIt.title}
           </h2>
         </Reveal>
-        <div className="mt-8 max-w-3xl space-y-5">
+        <div className="mt-8 max-w-5xl space-y-5">
           {about.whyIDoIt.paragraphs.map((paragraph) => (
             <Reveal key={paragraph.slice(0, 24)}>
               <p className="text-base leading-relaxed text-muted md:text-lg">
@@ -105,7 +104,7 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
-        <div className="mt-10 max-w-3xl space-y-5">
+        <div className="mt-10 max-w-5xl space-y-5">
           <Reveal>
             <Eyebrow>Commitment</Eyebrow>
             <h3 className="mt-3 font-display text-2xl text-ink md:text-3xl">
@@ -131,10 +130,10 @@ export default function HomePage() {
       <Section id="method" className="scroll-mt-header">
         <Reveal>
           <Eyebrow>Dhe Way®</Eyebrow>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl text-ink md:text-4xl">
+          <h2 className="mt-3 max-w-5xl font-display text-3xl text-ink md:text-4xl">
             The method
           </h2>
-          <p className="mt-4 max-w-2xl text-muted">
+          <p className="mt-4 max-w-5xl text-muted">
             A multidisciplinary coaching system developed through years of
             practice, research, and teaching — copyrighted in 2020.
           </p>
@@ -173,7 +172,7 @@ export default function HomePage() {
           <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
             {method.livingBestLife.title}
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
+          <p className="mt-5 max-w-5xl text-base leading-relaxed text-muted md:text-lg">
             {method.livingBestLife.intro}
           </p>
         </Reveal>
@@ -187,10 +186,10 @@ export default function HomePage() {
           ))}
         </div>
         <Reveal>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted">
+          <p className="mt-8 max-w-5xl text-base leading-relaxed text-muted">
             {method.livingBestLife.framing}
           </p>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+          <p className="mt-4 max-w-5xl text-base leading-relaxed text-muted">
             {method.livingBestLife.certification}
           </p>
         </Reveal>
@@ -203,7 +202,7 @@ export default function HomePage() {
             <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
               {method.system.title}
             </h2>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
+            <p className="mt-5 max-w-5xl text-base leading-relaxed text-muted md:text-lg">
               {method.system.intro}
             </p>
           </Reveal>
@@ -261,7 +260,7 @@ export default function HomePage() {
           <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
             {coaching.individual.title}
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
+          <p className="mt-5 max-w-5xl text-base leading-relaxed text-muted md:text-lg">
             {coaching.individual.body}
           </p>
           <p className="mt-3 text-sm text-muted">{coaching.individual.promoNote}</p>
@@ -296,7 +295,7 @@ export default function HomePage() {
         </div>
 
         <Reveal>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted">
+          <p className="mt-8 max-w-5xl text-base leading-relaxed text-muted">
             {coaching.individual.extra}
           </p>
         </Reveal>
@@ -308,11 +307,11 @@ export default function HomePage() {
           <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
             Executive coaching for companies
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
+          <p className="mt-5 max-w-5xl text-base leading-relaxed text-muted md:text-lg">
             {coaching.executive.body}
           </p>
         </Reveal>
-        <ul className="mt-8 max-w-3xl space-y-4">
+        <ul className="mt-8 max-w-5xl space-y-4">
           {coaching.executive.points.map((point) => (
             <Reveal key={point.slice(0, 32)}>
               <li className="border-l-2 border-sage pl-4 text-base leading-relaxed text-muted">
@@ -394,7 +393,7 @@ export default function HomePage() {
               {book.title}
             </h2>
             <p className="mt-2 text-lg text-muted">{book.subtitle}</p>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
+            <p className="mt-5 max-w-5xl text-base leading-relaxed text-muted md:text-lg">
               {book.body}
             </p>
             <p className="mt-4 text-sm text-muted">{book.note}</p>
@@ -417,7 +416,7 @@ export default function HomePage() {
           <h2 className="mt-3 font-display text-3xl text-ink md:text-4xl">
             {contact.title}
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
+          <p className="mt-4 max-w-5xl text-base leading-relaxed text-muted md:text-lg">
             {contact.body}
           </p>
         </Reveal>
