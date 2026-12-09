@@ -1,18 +1,26 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 
 type AnimatedImageProps = Omit<ImageProps, "className"> & {
   className?: string;
   wrapperClassName?: string;
   zoomFrom?: number;
+  overlay?: ReactNode;
 };
 
 export function AnimatedImage({
   className = "",
   wrapperClassName = "",
   zoomFrom = 1.06,
+  overlay,
   alt,
   ...props
 }: AnimatedImageProps) {
@@ -52,7 +60,7 @@ export function AnimatedImage({
   }, [reduceMotion]);
 
   return (
-    <div ref={ref} className={`overflow-hidden ${wrapperClassName}`}>
+    <div ref={ref} className={`relative overflow-hidden ${wrapperClassName}`}>
       <Image
         alt={alt}
         {...props}
@@ -65,6 +73,7 @@ export function AnimatedImage({
               } as CSSProperties)
         }
       />
+      {overlay}
     </div>
   );
 }

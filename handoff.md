@@ -8,7 +8,7 @@ Repo: https://github.com/nurekowser01/dheway-coaching
 
 - One-page redesign of the Carrd site (content preserved, layout modernized)
 - Motion, DNA stepper, responsive sections, polished header / back-to-top
-- **Admin CMS** so Edge can edit text and replace images without code
+- **Visual Admin CMS** — edit the live-looking site in place (not a form dump)
 
 ## Admin access (Edge)
 
@@ -16,8 +16,13 @@ Repo: https://github.com/nurekowser01/dheway-coaching
 2. Sign in with:
    - **Email:** `edgewalker@dhewaycoaching.com`
    - **Password:** `mx8kIxk9w-Zz` (temporary — change after first login)
-3. Edit copy by section, replace images (max **5 MB**; auto-compressed to WebP), then **Save changes**
-4. View the public site to confirm updates
+3. You land on a **visual copy of the homepage**
+4. In Edit mode:
+   - Click any text to change it
+   - Hover images → **Replace image** (max 5 MB; auto WebP)
+   - Use **Add / Delete / Up / Down** on paragraphs, credentials, Living Best Life areas, DNA items, pillars, packages, executive points
+5. Use **Preview** to hide editor chrome and check the look
+6. Hit **Save** to publish
 
 To change the password later: generate a new bcrypt hash, set `ADMIN_PASSWORD_HASH` in the Vercel project env, redeploy.
 
@@ -31,7 +36,7 @@ To change the password later: generate a new bcrypt hash, set `ADMIN_PASSWORD_HA
 ## Notes for Edge
 
 - Contact form still uses email (`mailto:`) unless Formspree is wired later
-- Stripe package links and book URL are editable in admin where exposed; social URLs are still placeholders (`#`)
+- Social URLs are still placeholders (`#`)
 - Production custom domain (`dhewaycoaching.com`) can point at this Vercel project when ready
 
 ## Notes for developers
@@ -45,6 +50,8 @@ npm run dev
 
 Required env (Vercel): `BLOB_READ_WRITE_TOKEN`, `DATABASE_URL` (Neon), `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`.
 
+Shared renderer: `src/components/SiteCanvas.tsx` (public + admin).
+
 ## Suggested client message
 
 ```
@@ -54,16 +61,19 @@ Your new Dhe Way® Coaching site preview is ready:
 
 https://dheway-coaching.vercel.app
 
-You can update the wording and images yourself here:
+You can edit the site visually here (it looks like the real page):
 
 https://dheway-coaching.vercel.app/admin/login
 
 Email: edgewalker@dhewaycoaching.com
 Temporary password: mx8kIxk9w-Zz
 
-Please sign in, change anything you’d like, hit Save, then check the public page. After you’re in, we should replace that temporary password.
+Click text to edit, hover images to replace them, and use Add/Delete on lists
+(paragraphs, life areas like Relationships/Health/Wealth, packages, etc.).
+Use Preview to check the look, then Save.
 
-When you’re happy with the preview, we can point dhewaycoaching.com at this site.
+After you’re in, we should replace that temporary password.
+When you’re happy, we can point dhewaycoaching.com at this site.
 
 Thanks,
 [Your name]

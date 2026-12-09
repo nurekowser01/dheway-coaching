@@ -45,8 +45,11 @@ export async function POST(request: Request) {
     );
   }
 
+  const safeOverride = pathnameOverride
+    .replace(/^\/*/, "")
+    .replace(/\.\./g, "");
   const pathname =
-    pathnameOverride ||
+    (safeOverride.startsWith("site/") ? safeOverride : "") ||
     SLOT_PATHS[slot] ||
     `site/uploads/${Date.now()}.webp`;
 
