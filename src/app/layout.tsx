@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import { DM_Sans, Fraunces, WindSong } from "next/font/google";
-import { BackToTop } from "@/components/BackToTop";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -56,10 +53,7 @@ export default function RootLayout({
       className={`${dmSans.variable} ${fraunces.variable} ${windSong.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans text-charcoal">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <BackToTop />
+        {children}
       </body>
     </html>
   );

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { AnimatedImage } from "@/components/AnimatedImage";
 import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
@@ -5,23 +6,32 @@ import { CredentialsStrip } from "@/components/CredentialsStrip";
 import { DnaJourney } from "@/components/DnaJourney";
 import { Reveal } from "@/components/Reveal";
 import { Eyebrow, Section } from "@/components/Section";
-import {
-  about,
-  book,
-  coaching,
-  contact,
-  hero,
-  method,
-  packages,
-  site,
-} from "@/lib/content";
+import { getSiteContent } from "@/lib/db";
 
-export default function HomePage() {
+// CMS content is request-time (Neon/Blob); allow blocking render.
+export const instant = false;
+
+export default async function HomePage() {
+  await connection();
+  const content = await getSiteContent();
+  const {
+    about,
+    book,
+    coaching,
+    contact,
+    hero,
+    method,
+    packages,
+    site,
+    images,
+    credentials,
+  } = content;
+
   return (
     <>
       <section id="top" className="relative min-h-[88vh] overflow-hidden bg-ink text-white">
         <AnimatedImage
-          src="/images/climb.jpg"
+          src={images.hero}
           alt="Silhouette of one person helping another climb a rocky peak at golden hour"
           fill
           priority
@@ -63,7 +73,7 @@ export default function HomePage() {
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
           <Reveal>
             <AnimatedImage
-              src="/images/headshot.jpg"
+              src={images.headshot}
               alt="Edge Walker, coach for Dhe Way Coaching"
               fill
               className="object-cover"
@@ -89,7 +99,7 @@ export default function HomePage() {
           </Reveal>
         </div>
         <Reveal delayMs={80}>
-          <CredentialsStrip />
+          <CredentialsStrip items={credentials} />
         </Reveal>
       </Section>
 
@@ -144,10 +154,7 @@ export default function HomePage() {
           <h2 className="mt-3 max-w-5xl font-display text-3xl text-ink md:text-4xl">
             The method
           </h2>
-          <p className="mt-4 max-w-5xl text-muted">
-            A multidisciplinary coaching system developed through years of
-            practice, research, and teaching — copyrighted in 2020.
-          </p>
+          <p className="mt-4 max-w-5xl text-muted">{method.intro}</p>
         </Reveal>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-2">
@@ -223,7 +230,7 @@ export default function HomePage() {
           </Reveal>
           <Reveal>
             <AnimatedImage
-              src="/images/desert.jpg"
+              src={images.desert}
               alt="Desert sunset silhouette"
               fill
               className="object-cover"
@@ -342,7 +349,7 @@ export default function HomePage() {
           </div>
           <Reveal delayMs={100}>
             <AnimatedImage
-              src="/images/executive.jpg"
+              src={images.executive}
               alt="Executive coaching conversation in natural light"
               fill
               className="object-cover"
@@ -357,7 +364,7 @@ export default function HomePage() {
         <div className="grid items-center gap-10 md:grid-cols-2">
           <Reveal>
             <AnimatedImage
-              src="/images/climb.jpg"
+              src={images.session}
               alt="Mentorship climb silhouette at sunset"
               fill
               className="object-cover"
@@ -405,7 +412,7 @@ export default function HomePage() {
         <div className="grid items-center gap-10 md:grid-cols-[minmax(320px,380px)_1fr] md:gap-16 lg:grid-cols-[minmax(360px,440px)_1fr]">
           <Reveal>
             <AnimatedImage
-              src="/images/book-cover.jpg"
+              src={images.bookCover}
               alt="Competent Leaders book cover"
               fill
               className="object-cover"
