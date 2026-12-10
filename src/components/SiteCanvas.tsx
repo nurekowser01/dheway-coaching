@@ -852,7 +852,7 @@ export function SiteCanvas({
 
       <Section tone="stone">
         <SectionEditBadge editing={editing} label="Living Best Life" />
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 lg:items-start">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-14">
           <div>
             <Reveal>
               <EditableText
@@ -952,10 +952,10 @@ export function SiteCanvas({
               />
             </Reveal>
           </div>
-          <div className="grid grid-cols-2 gap-3 content-start">
+          <div className="grid min-h-0 grid-cols-2 grid-rows-3 gap-3 lg:h-0 lg:min-h-full">
             {method.livingBestLife.areas.map((area, index) => (
-              <div key={`area-${index}`}>
-                <div className="relative aspect-square overflow-hidden rounded-2xl bg-ink/5 shadow-[0_12px_28px_-22px_rgba(15,28,46,0.45)]">
+              <div key={`area-${index}`} className="flex min-h-0 flex-col">
+                <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-ink/5 aspect-square shadow-[0_12px_28px_-22px_rgba(15,28,46,0.45)] lg:aspect-auto">
                   <EditableImage
                     src={area.image}
                     alt=""
