@@ -1,0 +1,21 @@
+---
+description: Always update handoff.md after completing work
+alwaysApply: true
+---
+
+# Update handoff after work
+
+After finishing a meaningful change (feature, fix, deploy, CMS/content behavior, or ops note), update [`handoff.md`](handoff.md) in the same session before considering the work done.
+
+## What to update
+
+- **What shipped** — short bullet for anything Edge or a handoff reader should know
+- **Admin / storage / env notes** — only when those changed
+- **Notes for Edge / developers** — known issues, follow-ups, or corrected URLs
+- Keep the client message accurate if login, URLs, or edit workflow changed
+
+## How
+
+- Prefer concise bullets over rewriting the whole file
+- Do not invent secrets; keep passwords only if they are already documented there
+- If the user asks to commit, include the handoff update in that commit

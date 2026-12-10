@@ -298,7 +298,7 @@ export function SiteCanvas({
                     <EditableText
                       as="span"
                       editing
-                      className="text-[11px] font-semibold tracking-[0.18em] text-muted uppercase md:text-xs"
+                      className="font-display text-sm font-medium tracking-[0.02em] text-ink md:text-base"
                       value={item}
                       onChange={(value) =>
                         patch((prev) => {

@@ -59,8 +59,20 @@ export function AnimatedImage({
     return () => observer.disconnect();
   }, [reduceMotion]);
 
+  // Do not hardcode `relative` ahead of wrapperClassName: Tailwind keeps one
+  // `position` utility, and `relative` was winning over hero's `absolute inset-0`,
+  // collapsing the fill image to height 0.
+  const positionClass = /\b(?:absolute|fixed|sticky|relative)\b/.test(
+    wrapperClassName,
+  )
+    ? ""
+    : "relative";
+
   return (
-    <div ref={ref} className={`relative overflow-hidden ${wrapperClassName}`}>
+    <div
+      ref={ref}
+      className={`${positionClass} overflow-hidden ${wrapperClassName}`.trim()}
+    >
       <Image
         alt={alt}
         {...props}
