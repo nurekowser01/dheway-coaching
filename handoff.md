@@ -10,7 +10,7 @@ Repo: https://github.com/nurekowser01/dheway-coaching
 - Motion, DNA stepper, responsive sections, polished header / back-to-top
 - **Visual Admin CMS** — edit the live-looking site in place (not a form dump)
 - Hero background fix — `AnimatedImage` no longer forces `relative` over hero `absolute inset-0` (fill image had collapsed to 0 height)
-- Credentials strip polish — Fraunces/ink proof band with vertical sage hairlines (under Who I Am)
+- Credentials strip polish — Fraunces/ink proof band with vertical sage hairlines (under Who I Am), plus small color-coded icons (award / bars / heart / clock / globe) matched by label
 
 ## Admin access (Edge)
 
