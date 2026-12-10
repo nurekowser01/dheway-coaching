@@ -952,87 +952,147 @@ export function SiteCanvas({
               />
             </Reveal>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {method.livingBestLife.areas.map((area, index) => (
-              <div key={`area-${index}`}>
-                <div className="border-l-2 border-sage bg-paper/70 px-5 py-4">
-                  <EditableText
-                    as="p"
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+            {method.livingBestLife.areas.map((area, index) => {
+              const imageOnLeft = index % 2 === 0;
+              return (
+                <div key={`area-${index}`}>
+                  <div
+                    className={`overflow-hidden bg-paper/70 px-5 py-5 ${
+                      imageOnLeft
+                        ? "border-l-2 border-sage"
+                        : "border-r-2 border-sage"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div
+                        className={`mb-1 h-20 w-20 overflow-hidden rounded-full [shape-outside:circle()] md:h-[88px] md:w-[88px] ${
+                          imageOnLeft
+                            ? "float-left mr-4"
+                            : "float-right ml-4"
+                        }`}
+                      >
+                        <EditableImage
+                          src={area.image}
+                          alt=""
+                          width={88}
+                          height={88}
+                          className="h-full w-full object-cover"
+                          wrapperClassName="relative h-full w-full overflow-hidden rounded-full"
+                          editing={editing}
+                          onReplace={(file) =>
+                            replaceImage(
+                              file,
+                              `site/area-${index + 1}.webp`,
+                              (url) =>
+                                patch((prev) => {
+                                  const areas = [
+                                    ...prev.method.livingBestLife.areas,
+                                  ];
+                                  areas[index] = {
+                                    ...areas[index],
+                                    image: url,
+                                  };
+                                  return {
+                                    ...prev,
+                                    method: {
+                                      ...prev.method,
+                                      livingBestLife: {
+                                        ...prev.method.livingBestLife,
+                                        areas,
+                                      },
+                                    },
+                                  };
+                                }),
+                            )
+                          }
+                        />
+                      </div>
+                      <EditableText
+                        as="p"
+                        editing={editing}
+                        className={`font-display text-xl text-ink md:text-2xl ${
+                          imageOnLeft ? "text-left" : "text-right"
+                        }`}
+                        value={area.title}
+                        onChange={(title) =>
+                          patch((prev) => {
+                            const areas = [
+                              ...prev.method.livingBestLife.areas,
+                            ];
+                            areas[index] = { ...areas[index], title };
+                            return {
+                              ...prev,
+                              method: {
+                                ...prev.method,
+                                livingBestLife: {
+                                  ...prev.method.livingBestLife,
+                                  areas,
+                                },
+                              },
+                            };
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
+                  <ListToolbar
                     editing={editing}
-                    className="font-display text-xl text-ink"
-                    value={area}
-                    onChange={(value) =>
-                      patch((prev) => {
-                        const areas = [...prev.method.livingBestLife.areas];
-                        areas[index] = value;
-                        return {
-                          ...prev,
-                          method: {
-                            ...prev.method,
-                            livingBestLife: {
-                              ...prev.method.livingBestLife,
-                              areas,
-                            },
+                    canRemove
+                    canMoveUp={index > 0}
+                    canMoveDown={
+                      index < method.livingBestLife.areas.length - 1
+                    }
+                    onMoveUp={() =>
+                      patch((prev) => ({
+                        ...prev,
+                        method: {
+                          ...prev.method,
+                          livingBestLife: {
+                            ...prev.method.livingBestLife,
+                            areas: moveItem(
+                              prev.method.livingBestLife.areas,
+                              index,
+                              -1,
+                            ),
                           },
-                        };
-                      })
+                        },
+                      }))
+                    }
+                    onMoveDown={() =>
+                      patch((prev) => ({
+                        ...prev,
+                        method: {
+                          ...prev.method,
+                          livingBestLife: {
+                            ...prev.method.livingBestLife,
+                            areas: moveItem(
+                              prev.method.livingBestLife.areas,
+                              index,
+                              1,
+                            ),
+                          },
+                        },
+                      }))
+                    }
+                    onRemove={() =>
+                      patch((prev) => ({
+                        ...prev,
+                        method: {
+                          ...prev.method,
+                          livingBestLife: {
+                            ...prev.method.livingBestLife,
+                            areas: prev.method.livingBestLife.areas.filter(
+                              (_, i) => i !== index,
+                            ),
+                          },
+                        },
+                      }))
                     }
                   />
                 </div>
-                <ListToolbar
-                  editing={editing}
-                  canRemove
-                  canMoveUp={index > 0}
-                  canMoveDown={index < method.livingBestLife.areas.length - 1}
-                  onMoveUp={() =>
-                    patch((prev) => ({
-                      ...prev,
-                      method: {
-                        ...prev.method,
-                        livingBestLife: {
-                          ...prev.method.livingBestLife,
-                          areas: moveItem(
-                            prev.method.livingBestLife.areas,
-                            index,
-                            -1,
-                          ),
-                        },
-                      },
-                    }))
-                  }
-                  onMoveDown={() =>
-                    patch((prev) => ({
-                      ...prev,
-                      method: {
-                        ...prev.method,
-                        livingBestLife: {
-                          ...prev.method.livingBestLife,
-                          areas: moveItem(
-                            prev.method.livingBestLife.areas,
-                            index,
-                            1,
-                          ),
-                        },
-                      },
-                    }))
-                  }
-                  onRemove={() =>
-                    patch((prev) => ({
-                      ...prev,
-                      method: {
-                        ...prev.method,
-                        livingBestLife: {
-                          ...prev.method.livingBestLife,
-                          areas: prev.method.livingBestLife.areas.filter(
-                            (_, i) => i !== index,
-                          ),
-                        },
-                      },
-                    }))
-                  }
-                />
-              </div>
-            ))}
+              );
+            })}
             <ListToolbar
               editing={editing}
               label="Add area"
@@ -1043,7 +1103,13 @@ export function SiteCanvas({
                     ...prev.method,
                     livingBestLife: {
                       ...prev.method.livingBestLife,
-                      areas: [...prev.method.livingBestLife.areas, "New area"],
+                      areas: [
+                        ...prev.method.livingBestLife.areas,
+                        {
+                          title: "New area",
+                          image: "/images/areas/relationships.jpg",
+                        },
+                      ],
                     },
                   },
                 }))

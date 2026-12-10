@@ -140,12 +140,12 @@ export const method = {
     intro:
       "What makes a full and meaningful life? While the answer is personal, according to Dhe Way® research and practices there are six areas of development that, when fulfilled, help you thrive.",
     areas: [
-      "Relationships",
-      "Health",
-      "Wealth",
-      "Work",
-      "Fun and play",
-      "Spirituality",
+      { title: "Relationships", image: "/images/areas/relationships.jpg" },
+      { title: "Health", image: "/images/areas/health.jpg" },
+      { title: "Wealth", image: "/images/areas/wealth.jpg" },
+      { title: "Work", image: "/images/areas/work.jpg" },
+      { title: "Fun and play", image: "/images/areas/fun-and-play.jpg" },
+      { title: "Spirituality", image: "/images/areas/spirituality.jpg" },
     ],
     framing:
       "Most people move between suffering, surviving, and thriving. Dhe Way® helps you express more of your potential across these six areas.",

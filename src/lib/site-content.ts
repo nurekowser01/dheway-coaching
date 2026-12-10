@@ -55,7 +55,7 @@ export type SiteContent = {
       eyebrow: string;
       title: string;
       intro: string;
-      areas: string[];
+      areas: { title: string; image: string }[];
       framing: string;
       certification: string;
     };
@@ -143,7 +143,7 @@ export function getDefaultSiteContent(): SiteContent {
       },
       livingBestLife: {
         ...defaultMethod.livingBestLife,
-        areas: [...defaultMethod.livingBestLife.areas],
+        areas: defaultMethod.livingBestLife.areas.map((area) => ({ ...area })),
       },
       system: {
         title: defaultMethod.system.title,

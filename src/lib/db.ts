@@ -8,6 +8,32 @@ import {
 const CONTENT_ID = "default";
 const BLOB_CONTENT_PATH = "cms/site-content.json";
 
+type LifeArea = { title: string; image: string };
+
+function normalizeLifeAreas(
+  stored: unknown,
+  defaults: LifeArea[],
+): LifeArea[] {
+  const list = Array.isArray(stored) ? stored : defaults;
+  return list.map((item, index) => {
+    const fallback = defaults[index] ?? defaults[0];
+    if (typeof item === "string") {
+      return {
+        title: item,
+        image: fallback?.image ?? "/images/areas/relationships.jpg",
+      };
+    }
+    const obj = item as { title?: string; image?: string };
+    return {
+      title: obj.title ?? fallback?.title ?? "Area",
+      image:
+        obj.image ||
+        fallback?.image ||
+        "/images/areas/relationships.jpg",
+    };
+  });
+}
+
 function getSql() {
   const url = process.env.DATABASE_URL?.trim();
   if (!url) return null;
@@ -69,9 +95,10 @@ function mergeContent(stored: Partial<SiteContent> | null | undefined): SiteCont
       livingBestLife: {
         ...defaults.method.livingBestLife,
         ...stored.method?.livingBestLife,
-        areas:
-          stored.method?.livingBestLife?.areas ??
+        areas: normalizeLifeAreas(
+          stored.method?.livingBestLife?.areas,
           defaults.method.livingBestLife.areas,
+        ),
       },
       system: {
         ...defaults.method.system,
