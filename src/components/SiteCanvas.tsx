@@ -852,8 +852,8 @@ export function SiteCanvas({
 
       <Section tone="stone">
         <SectionEditBadge editing={editing} label="Living Best Life" />
-        <div className="space-y-10">
-          <div className="max-w-2xl">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 lg:items-start">
+          <div>
             <Reveal>
               <EditableText
                 as="p"
@@ -952,66 +952,62 @@ export function SiteCanvas({
               />
             </Reveal>
           </div>
-          <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+          <div className="flex flex-col gap-4">
             {method.livingBestLife.areas.map((area, index) => {
               const imageOnLeft = index % 2 === 0;
               return (
                 <div key={`area-${index}`}>
                   <div
-                    className={`overflow-hidden bg-paper/70 px-5 py-5 md:px-6 md:py-6 ${
+                    className={`bg-paper/70 px-4 py-3 md:px-5 md:py-4 ${
                       imageOnLeft
                         ? "border-l-2 border-sage"
                         : "border-r-2 border-sage"
                     }`}
                   >
-                    <div className="overflow-hidden">
-                      <div
-                        className={`mb-1 h-24 w-24 overflow-hidden rounded-full [shape-outside:circle()] md:h-28 md:w-28 ${
-                          imageOnLeft
-                            ? "float-left mr-5"
-                            : "float-right ml-5"
-                        }`}
-                      >
-                        <EditableImage
-                          src={area.image}
-                          alt=""
-                          width={112}
-                          height={112}
-                          className="h-full w-full object-cover"
-                          wrapperClassName="relative h-full w-full overflow-hidden rounded-full"
-                          editing={editing}
-                          onReplace={(file) =>
-                            replaceImage(
-                              file,
-                              `site/area-${index + 1}.webp`,
-                              (url) =>
-                                patch((prev) => {
-                                  const areas = [
-                                    ...prev.method.livingBestLife.areas,
-                                  ];
-                                  areas[index] = {
-                                    ...areas[index],
-                                    image: url,
-                                  };
-                                  return {
-                                    ...prev,
-                                    method: {
-                                      ...prev.method,
-                                      livingBestLife: {
-                                        ...prev.method.livingBestLife,
-                                        areas,
-                                      },
+                    <div
+                      className={`flex items-center gap-4 ${
+                        imageOnLeft ? "" : "flex-row-reverse"
+                      }`}
+                    >
+                      <EditableImage
+                        src={area.image}
+                        alt=""
+                        width={96}
+                        height={96}
+                        className="h-full w-full object-cover"
+                        wrapperClassName="relative h-20 w-20 shrink-0 overflow-hidden rounded-full md:h-24 md:w-24"
+                        editing={editing}
+                        onReplace={(file) =>
+                          replaceImage(
+                            file,
+                            `site/area-${index + 1}.webp`,
+                            (url) =>
+                              patch((prev) => {
+                                const areas = [
+                                  ...prev.method.livingBestLife.areas,
+                                ];
+                                areas[index] = {
+                                  ...areas[index],
+                                  image: url,
+                                };
+                                return {
+                                  ...prev,
+                                  method: {
+                                    ...prev.method,
+                                    livingBestLife: {
+                                      ...prev.method.livingBestLife,
+                                      areas,
                                     },
-                                  };
-                                }),
-                            )
-                          }
-                        />
-                      </div>
+                                  },
+                                };
+                              }),
+                          )
+                        }
+                      />
                       <EditableText
                         as="p"
                         editing={editing}
-                        className={`font-display text-xl text-ink md:text-2xl ${
+                        className={`min-w-0 flex-1 font-display text-xl text-ink md:text-2xl ${
                           imageOnLeft ? "text-left" : "text-right"
                         }`}
                         value={area.title}

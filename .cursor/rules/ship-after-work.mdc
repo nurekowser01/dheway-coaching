@@ -1,0 +1,22 @@
+---
+description: Always commit, push, and deploy after finishing work
+alwaysApply: true
+---
+
+# Ship after work
+
+When a meaningful change is finished (feature, fix, layout, content/CMS, or ops), do not leave it local-only.
+
+## Required close-out
+
+1. Update [`handoff.md`](handoff.md) if the change affects what shipped / admin / ops (see update-handoff rule)
+2. `git add` relevant files (never secrets like `.env`)
+3. Commit with a concise why-focused message
+4. `git push` to the tracked default branch (`master` in this repo)
+5. Deploy production: `npx vercel --prod --yes`
+
+## Notes
+
+- Skip empty commits if there is nothing to ship
+- If the user explicitly says not to deploy or not to push, honor that for that turn only
+- Default branch is `master`, not `main`

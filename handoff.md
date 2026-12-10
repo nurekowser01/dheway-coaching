@@ -12,7 +12,7 @@ Repo: https://github.com/nurekowser01/dheway-coaching
 - Hero background fix — `AnimatedImage` no longer forces `relative` over hero `absolute inset-0` (fill image had collapsed to 0 height)
 - Credentials strip polish — Fraunces/ink proof band with vertical sage hairlines (under Who I Am), plus small color-coded icons (award / bars / heart / clock / globe) matched by label
 - DNA stepper detail cards — each of the 10 elements has a round atmospheric image with text wrapping via `shape-outside`; images live in `public/images/dna/` and are replaceable in admin
-- Living Best Life areas — single-column zigzag rows (1st image left, 2nd right, …); files in `public/images/areas/`, CMS-replaceable
+- Living Best Life areas — text left / areas right; flex zigzag rows (image left then right alternating); files in `public/images/areas/`, CMS-replaceable
 
 ## Admin access (Edge)
 
@@ -44,6 +44,8 @@ To change the password later: generate a new bcrypt hash, set `ADMIN_PASSWORD_HA
 - Production custom domain (`dhewaycoaching.com`) can point at this Vercel project when ready
 
 ## Notes for developers
+
+After finishing meaningful work: update this handoff, commit, push to `master`, and `npx vercel --prod --yes` (see `.cursor/rules/`).
 
 ```bash
 npm install
