@@ -852,8 +852,8 @@ export function SiteCanvas({
 
       <Section tone="stone">
         <SectionEditBadge editing={editing} label="Living Best Life" />
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 lg:items-start">
-          <div>
+        <div className="space-y-10">
+          <div className="max-w-2xl">
             <Reveal>
               <EditableText
                 as="p"
@@ -952,13 +952,13 @@ export function SiteCanvas({
               />
             </Reveal>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+          <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
             {method.livingBestLife.areas.map((area, index) => {
               const imageOnLeft = index % 2 === 0;
               return (
                 <div key={`area-${index}`}>
                   <div
-                    className={`overflow-hidden bg-paper/70 px-5 py-5 ${
+                    className={`overflow-hidden bg-paper/70 px-5 py-5 md:px-6 md:py-6 ${
                       imageOnLeft
                         ? "border-l-2 border-sage"
                         : "border-r-2 border-sage"
@@ -966,17 +966,17 @@ export function SiteCanvas({
                   >
                     <div className="overflow-hidden">
                       <div
-                        className={`mb-1 h-20 w-20 overflow-hidden rounded-full [shape-outside:circle()] md:h-[88px] md:w-[88px] ${
+                        className={`mb-1 h-24 w-24 overflow-hidden rounded-full [shape-outside:circle()] md:h-28 md:w-28 ${
                           imageOnLeft
-                            ? "float-left mr-4"
-                            : "float-right ml-4"
+                            ? "float-left mr-5"
+                            : "float-right ml-5"
                         }`}
                       >
                         <EditableImage
                           src={area.image}
                           alt=""
-                          width={88}
-                          height={88}
+                          width={112}
+                          height={112}
                           className="h-full w-full object-cover"
                           wrapperClassName="relative h-full w-full overflow-hidden rounded-full"
                           editing={editing}
