@@ -13,6 +13,7 @@ Repo: https://github.com/nurekowser01/dheway-coaching
 - Credentials strip polish — Fraunces/ink proof band with vertical sage hairlines (under Who I Am), plus small color-coded icons (award / bars / heart / clock / globe) matched by label
 - DNA stepper detail cards — each of the 10 elements has a round atmospheric image with text wrapping via `shape-outside`; images live in `public/images/dna/` and are replaceable in admin
 - Living Best Life areas — text left / areas right; compact 2×3 photo tiles with live title overlays, desktop height matched to intro column; files in `public/images/areas/`, CMS-replaceable
+- System Explained pillars — round images alternate left/right with body text wrapping via `shape-outside`
 
 ## Admin access (Edge)
 

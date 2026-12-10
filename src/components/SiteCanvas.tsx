@@ -1159,71 +1159,75 @@ export function SiteCanvas({
         </div>
 
         <div className="mt-12 space-y-8">
-          {method.system.pillars.map((pillar, index) => (
-            <article
-              key={`pillar-${index}`}
-              className="grid gap-5 border-t border-ink/10 pt-8 sm:grid-cols-[120px_1fr] md:grid-cols-[140px_1fr] md:gap-8"
-            >
-              <EditableImage
-                src={pillar.image}
-                alt={pillar.alt}
-                width={140}
-                height={140}
-                className="h-full w-full object-cover"
-                wrapperClassName="relative aspect-square w-28 overflow-hidden rounded-sm sm:w-full"
-                editing={editing}
-                onReplace={(file) =>
-                  replaceImage(
-                    file,
-                    pillarPath(pillar.name, index),
-                    (url) =>
-                      patch((prev) => {
-                        const pillars = [...prev.method.system.pillars];
-                        pillars[index] = { ...pillars[index], image: url };
-                        return {
-                          ...prev,
-                          method: {
-                            ...prev.method,
-                            system: { ...prev.method.system, pillars },
-                          },
-                        };
-                      }),
-                  )
-                }
-              />
-              <div>
-                <p className="text-xs tracking-[0.2em] text-sage uppercase">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <EditableText
-                  as="h3"
-                  editing={editing}
-                  className="mt-2 font-display text-2xl text-ink"
-                  value={pillar.name}
-                  onChange={(name) =>
-                    patch((prev) => {
-                      const pillars = [...prev.method.system.pillars];
-                      pillars[index] = { ...pillars[index], name };
-                      return {
-                        ...prev,
-                        method: {
-                          ...prev.method,
-                          system: { ...prev.method.system, pillars },
-                        },
-                      };
-                    })
-                  }
-                />
-                {editing ? (
+          {method.system.pillars.map((pillar, index) => {
+            const imageOnLeft = index % 2 === 0;
+            return (
+              <article
+                key={`pillar-${index}`}
+                className="border-t border-ink/10 pt-8"
+              >
+                <div className="overflow-hidden">
+                  <div
+                    className={`mb-3 h-32 w-32 overflow-hidden rounded-full [shape-outside:circle()] md:h-40 md:w-40 ${
+                      imageOnLeft
+                        ? "float-left mr-5"
+                        : "float-right ml-5"
+                    }`}
+                  >
+                    <EditableImage
+                      src={pillar.image}
+                      alt={pillar.alt}
+                      width={160}
+                      height={160}
+                      className="h-full w-full object-cover"
+                      wrapperClassName="relative h-full w-full overflow-hidden rounded-full"
+                      editing={editing}
+                      onReplace={(file) =>
+                        replaceImage(
+                          file,
+                          pillarPath(pillar.name, index),
+                          (url) =>
+                            patch((prev) => {
+                              const pillars = [
+                                ...prev.method.system.pillars,
+                              ];
+                              pillars[index] = {
+                                ...pillars[index],
+                                image: url,
+                              };
+                              return {
+                                ...prev,
+                                method: {
+                                  ...prev.method,
+                                  system: {
+                                    ...prev.method.system,
+                                    pillars,
+                                  },
+                                },
+                              };
+                            }),
+                        )
+                      }
+                    />
+                  </div>
+                  <p
+                    className={`text-xs tracking-[0.2em] text-sage uppercase ${
+                      imageOnLeft ? "text-left" : "text-right"
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
                   <EditableText
-                    as="p"
-                    editing
-                    className="mt-1 text-xs text-muted"
-                    value={pillar.alt}
-                    onChange={(alt) =>
+                    as="h3"
+                    editing={editing}
+                    className={`mt-2 font-display text-2xl text-ink ${
+                      imageOnLeft ? "text-left" : "text-right"
+                    }`}
+                    value={pillar.name}
+                    onChange={(name) =>
                       patch((prev) => {
                         const pillars = [...prev.method.system.pillars];
-                        pillars[index] = { ...pillars[index], alt };
+                        pillars[index] = { ...pillars[index], name };
                         return {
                           ...prev,
                           method: {
@@ -1234,27 +1238,53 @@ export function SiteCanvas({
                       })
                     }
                   />
-                ) : null}
-                <EditableText
-                  as="p"
-                  editing={editing}
-                  multiline
-                  className="mt-3 text-base leading-relaxed text-muted md:text-lg"
-                  value={pillar.body}
-                  onChange={(body) =>
-                    patch((prev) => {
-                      const pillars = [...prev.method.system.pillars];
-                      pillars[index] = { ...pillars[index], body };
-                      return {
-                        ...prev,
-                        method: {
-                          ...prev.method,
-                          system: { ...prev.method.system, pillars },
-                        },
-                      };
-                    })
-                  }
-                />
+                  {editing ? (
+                    <EditableText
+                      as="p"
+                      editing
+                      className={`mt-1 text-xs text-muted ${
+                        imageOnLeft ? "text-left" : "text-right"
+                      }`}
+                      value={pillar.alt}
+                      onChange={(alt) =>
+                        patch((prev) => {
+                          const pillars = [...prev.method.system.pillars];
+                          pillars[index] = { ...pillars[index], alt };
+                          return {
+                            ...prev,
+                            method: {
+                              ...prev.method,
+                              system: {
+                                ...prev.method.system,
+                                pillars,
+                              },
+                            },
+                          };
+                        })
+                      }
+                    />
+                  ) : null}
+                  <EditableText
+                    as="p"
+                    editing={editing}
+                    multiline
+                    className="mt-3 text-base leading-relaxed text-muted md:text-lg"
+                    value={pillar.body}
+                    onChange={(body) =>
+                      patch((prev) => {
+                        const pillars = [...prev.method.system.pillars];
+                        pillars[index] = { ...pillars[index], body };
+                        return {
+                          ...prev,
+                          method: {
+                            ...prev.method,
+                            system: { ...prev.method.system, pillars },
+                          },
+                        };
+                      })
+                    }
+                  />
+                </div>
                 <ListToolbar
                   editing={editing}
                   canRemove={method.system.pillars.length > 1}
@@ -1307,9 +1337,9 @@ export function SiteCanvas({
                     }))
                   }
                 />
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
           <ListToolbar
             editing={editing}
             label="Add pillar"
