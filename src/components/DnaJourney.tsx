@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Reveal } from "./Reveal";
 
 export type DnaItem = {
   title: string;
   detail: string;
+  image: string;
 };
 
 type DnaJourneyProps = {
@@ -14,6 +16,24 @@ type DnaJourneyProps = {
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
+}
+
+function DnaStepMedia({
+  item,
+  sizeClass,
+}: {
+  item: DnaItem;
+  sizeClass: string;
+}) {
+  return (
+    <Image
+      src={item.image}
+      alt=""
+      width={160}
+      height={160}
+      className={`float-left mr-5 mb-3 rounded-full object-cover [shape-outside:circle()] ${sizeClass}`}
+    />
+  );
 }
 
 export function DnaJourney({ items }: DnaJourneyProps) {
@@ -71,7 +91,7 @@ export function DnaJourney({ items }: DnaJourneyProps) {
           {items.map((item, index) => {
             const isActive = index === activeIndex;
             return (
-              <li key={item.title} className="relative pb-8 last:pb-0">
+              <li key={`${item.title}-${index}`} className="relative pb-8 last:pb-0">
                 <button
                   type="button"
                   onClick={() => select(index)}
@@ -94,10 +114,13 @@ export function DnaJourney({ items }: DnaJourneyProps) {
                         : "border-transparent bg-transparent hover:border-ink/10 hover:bg-white/70"
                     }`}
                   >
-                    <p className="font-display text-xl text-ink">{item.title}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {item.detail}
-                    </p>
+                    <div className="overflow-hidden">
+                      <DnaStepMedia item={item} sizeClass="h-24 w-24" />
+                      <p className="font-display text-xl text-ink">{item.title}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                        {item.detail}
+                      </p>
+                    </div>
                   </button>
                 </Reveal>
               </li>
@@ -124,7 +147,10 @@ export function DnaJourney({ items }: DnaJourneyProps) {
               const isActive = index === activeIndex;
               const isPast = index < activeIndex;
               return (
-                <li key={item.title} className="relative z-10 flex flex-1 flex-col items-center">
+                <li
+                  key={`${item.title}-${index}`}
+                  className="relative z-10 flex flex-1 flex-col items-center"
+                >
                   <button
                     type="button"
                     aria-label={`Step ${pad(index + 1)}: ${item.title}`}
@@ -198,22 +224,30 @@ export function DnaJourney({ items }: DnaJourneyProps) {
               </svg>
             </button>
 
-            <div className="rounded-xl border border-ink/10 bg-white px-14 py-12 text-center shadow-[0_28px_60px_-42px_rgba(15,28,46,0.4)]">
+            <div className="rounded-xl border border-ink/10 bg-white px-12 py-10 text-left shadow-[0_28px_60px_-42px_rgba(15,28,46,0.4)] md:px-14 md:py-12">
               <div
                 key={fadeKey}
                 id={labelId}
-                className="animate-fade-rise motion-reduce:animate-none"
+                className="animate-fade-rise overflow-hidden motion-reduce:animate-none"
                 aria-live="polite"
               >
-                <p className="text-xs tracking-[0.2em] text-sage uppercase">
-                  Step {pad(activeIndex + 1)} of {pad(items.length)}
-                </p>
-                <h3 className="mt-3 font-display text-3xl text-ink md:text-4xl">
-                  {active.title}
-                </h3>
-                <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-                  {active.detail}
-                </p>
+                {active ? (
+                  <>
+                    <DnaStepMedia
+                      item={active}
+                      sizeClass="h-36 w-36 md:h-40 md:w-40"
+                    />
+                    <p className="text-xs tracking-[0.2em] text-sage uppercase">
+                      Step {pad(activeIndex + 1)} of {pad(items.length)}
+                    </p>
+                    <h3 className="mt-3 font-display text-3xl text-ink md:text-4xl">
+                      {active.title}
+                    </h3>
+                    <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
+                      {active.detail}
+                    </p>
+                  </>
+                ) : null}
               </div>
             </div>
           </div>

@@ -82,16 +82,56 @@ export const method = {
     intro:
       "Dhe Way® Coaching DNA is what makes the Dhe Way® system unique — its references, methodology, and effectiveness. This DNA has not been created by artificial intelligence; it was developed through years of practice, research, and teaching.",
     dna: [
-      { title: "Research", detail: "Grounded in ongoing inquiry and evidence from practice." },
-      { title: "Science", detail: "Newtonian and quantum perspectives on how change happens." },
-      { title: "Holistic", detail: "Body, mind, heart, spirit, and culture together." },
-      { title: "Diverse view", detail: "Multiple cultures, disciplines, and ways of knowing." },
-      { title: "East–West balance", detail: "Eastern and Western approaches in dialogue." },
-      { title: "Ancient roots", detail: "Vision quest, animal medicine, numerology, and more." },
-      { title: "Vibrational / metaphysical", detail: "Including law of attraction principles." },
-      { title: "Heart intelligence", detail: "Brain–heart coherence and HeartMath-informed practice." },
-      { title: "Spiritual coaching", detail: "Optional, non-religious spiritual depth." },
-      { title: "Map of the work", detail: "A clear path through the Dhe Way® process." },
+      {
+        title: "Research",
+        detail: "Grounded in ongoing inquiry and evidence from practice.",
+        image: "/images/dna/research.jpg",
+      },
+      {
+        title: "Science",
+        detail: "Newtonian and quantum perspectives on how change happens.",
+        image: "/images/dna/science.jpg",
+      },
+      {
+        title: "Holistic",
+        detail: "Body, mind, heart, spirit, and culture together.",
+        image: "/images/dna/holistic.jpg",
+      },
+      {
+        title: "Diverse view",
+        detail: "Multiple cultures, disciplines, and ways of knowing.",
+        image: "/images/dna/diverse-view.jpg",
+      },
+      {
+        title: "East–West balance",
+        detail: "Eastern and Western approaches in dialogue.",
+        image: "/images/dna/east-west.jpg",
+      },
+      {
+        title: "Ancient roots",
+        detail: "Vision quest, animal medicine, numerology, and more.",
+        image: "/images/dna/ancient-roots.jpg",
+      },
+      {
+        title: "Vibrational / metaphysical",
+        detail: "Including law of attraction principles.",
+        image: "/images/dna/vibrational.jpg",
+      },
+      {
+        title: "Heart intelligence",
+        detail: "Brain–heart coherence and HeartMath-informed practice.",
+        image: "/images/dna/heart-intelligence.jpg",
+      },
+      {
+        title: "Spiritual coaching",
+        detail: "Optional, non-religious spiritual depth.",
+        image: "/images/dna/spiritual-coaching.jpg",
+      },
+      {
+        title: "Map of the work",
+        detail: "A clear path through the Dhe Way® process.",
+        image: "/images/dna/map-of-the-work.jpg",
+      },
     ],
   },
   livingBestLife: {

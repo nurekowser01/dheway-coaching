@@ -708,91 +708,117 @@ export function SiteCanvas({
             {method.howIDoIt.dna.map((item, index) => (
               <div
                 key={`dna-${index}`}
-                className="border border-ink/10 bg-paper p-4"
+                className="flex gap-4 border border-ink/10 bg-paper p-4"
               >
-                <EditableText
-                  as="h3"
+                <EditableImage
+                  src={item.image}
+                  alt=""
+                  width={96}
+                  height={96}
+                  className="h-full w-full object-cover"
+                  wrapperClassName="relative h-24 w-24 shrink-0 overflow-hidden rounded-full"
                   editing
-                  className="font-display text-xl text-ink"
-                  value={item.title}
-                  onChange={(title) =>
-                    patch((prev) => {
-                      const dna = [...prev.method.howIDoIt.dna];
-                      dna[index] = { ...dna[index], title };
-                      return {
+                  onReplace={(file) =>
+                    replaceImage(file, `site/dna-${index + 1}.webp`, (url) =>
+                      patch((prev) => {
+                        const dna = [...prev.method.howIDoIt.dna];
+                        dna[index] = { ...dna[index], image: url };
+                        return {
+                          ...prev,
+                          method: {
+                            ...prev.method,
+                            howIDoIt: { ...prev.method.howIDoIt, dna },
+                          },
+                        };
+                      }),
+                    )
+                  }
+                />
+                <div className="min-w-0 flex-1">
+                  <EditableText
+                    as="h3"
+                    editing
+                    className="font-display text-xl text-ink"
+                    value={item.title}
+                    onChange={(title) =>
+                      patch((prev) => {
+                        const dna = [...prev.method.howIDoIt.dna];
+                        dna[index] = { ...dna[index], title };
+                        return {
+                          ...prev,
+                          method: {
+                            ...prev.method,
+                            howIDoIt: { ...prev.method.howIDoIt, dna },
+                          },
+                        };
+                      })
+                    }
+                  />
+                  <EditableText
+                    as="p"
+                    editing
+                    multiline
+                    className="mt-2 text-muted"
+                    value={item.detail}
+                    onChange={(detail) =>
+                      patch((prev) => {
+                        const dna = [...prev.method.howIDoIt.dna];
+                        dna[index] = { ...dna[index], detail };
+                        return {
+                          ...prev,
+                          method: {
+                            ...prev.method,
+                            howIDoIt: { ...prev.method.howIDoIt, dna },
+                          },
+                        };
+                      })
+                    }
+                  />
+                  <ListToolbar
+                    editing
+                    canRemove={method.howIDoIt.dna.length > 1}
+                    canMoveUp={index > 0}
+                    canMoveDown={index < method.howIDoIt.dna.length - 1}
+                    onMoveUp={() =>
+                      patch((prev) => ({
                         ...prev,
                         method: {
                           ...prev.method,
-                          howIDoIt: { ...prev.method.howIDoIt, dna },
+                          howIDoIt: {
+                            ...prev.method.howIDoIt,
+                            dna: moveItem(prev.method.howIDoIt.dna, index, -1),
+                          },
                         },
-                      };
-                    })
-                  }
-                />
-                <EditableText
-                  as="p"
-                  editing
-                  multiline
-                  className="mt-2 text-muted"
-                  value={item.detail}
-                  onChange={(detail) =>
-                    patch((prev) => {
-                      const dna = [...prev.method.howIDoIt.dna];
-                      dna[index] = { ...dna[index], detail };
-                      return {
+                      }))
+                    }
+                    onMoveDown={() =>
+                      patch((prev) => ({
                         ...prev,
                         method: {
                           ...prev.method,
-                          howIDoIt: { ...prev.method.howIDoIt, dna },
+                          howIDoIt: {
+                            ...prev.method.howIDoIt,
+                            dna: moveItem(prev.method.howIDoIt.dna, index, 1),
+                          },
                         },
-                      };
-                    })
-                  }
-                />
-                <ListToolbar
-                  editing
-                  canRemove={method.howIDoIt.dna.length > 1}
-                  canMoveUp={index > 0}
-                  canMoveDown={index < method.howIDoIt.dna.length - 1}
-                  onMoveUp={() =>
-                    patch((prev) => ({
-                      ...prev,
-                      method: {
-                        ...prev.method,
-                        howIDoIt: {
-                          ...prev.method.howIDoIt,
-                          dna: moveItem(prev.method.howIDoIt.dna, index, -1),
+                      }))
+                    }
+                    onRemove={() =>
+                      patch((prev) => ({
+                        ...prev,
+                        method: {
+                          ...prev.method,
+                          howIDoIt: {
+                            ...prev.method.howIDoIt,
+                            dna: prev.method.howIDoIt.dna.filter(
+                              (_, i) => i !== index,
+                            ),
+                          },
                         },
-                      },
-                    }))
-                  }
-                  onMoveDown={() =>
-                    patch((prev) => ({
-                      ...prev,
-                      method: {
-                        ...prev.method,
-                        howIDoIt: {
-                          ...prev.method.howIDoIt,
-                          dna: moveItem(prev.method.howIDoIt.dna, index, 1),
-                        },
-                      },
-                    }))
-                  }
-                  onRemove={() =>
-                    patch((prev) => ({
-                      ...prev,
-                      method: {
-                        ...prev.method,
-                        howIDoIt: {
-                          ...prev.method.howIDoIt,
-                          dna: prev.method.howIDoIt.dna.filter(
-                            (_, i) => i !== index,
-                          ),
-                        },
-                      },
-                    }))
-                  }
-                />
+                      }))
+                    }
+                  />
+                </div>
               </div>
             ))}
             <ListToolbar
@@ -807,7 +833,11 @@ export function SiteCanvas({
                       ...prev.method.howIDoIt,
                       dna: [
                         ...prev.method.howIDoIt.dna,
-                        { title: "New DNA", detail: "Describe this element." },
+                        {
+                          title: "New DNA",
+                          detail: "Describe this element.",
+                          image: "/images/dna/research.jpg",
+                        },
                       ],
                     },
                   },

@@ -11,6 +11,7 @@ Repo: https://github.com/nurekowser01/dheway-coaching
 - **Visual Admin CMS** — edit the live-looking site in place (not a form dump)
 - Hero background fix — `AnimatedImage` no longer forces `relative` over hero `absolute inset-0` (fill image had collapsed to 0 height)
 - Credentials strip polish — Fraunces/ink proof band with vertical sage hairlines (under Who I Am), plus small color-coded icons (award / bars / heart / clock / globe) matched by label
+- DNA stepper detail cards — each of the 10 elements has a round atmospheric image with text wrapping via `shape-outside`; images live in `public/images/dna/` and are replaceable in admin
 
 ## Admin access (Edge)
 

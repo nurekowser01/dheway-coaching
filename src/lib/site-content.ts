@@ -49,7 +49,7 @@ export type SiteContent = {
     howIDoIt: {
       title: string;
       intro: string;
-      dna: { title: string; detail: string }[];
+      dna: { title: string; detail: string; image: string }[];
     };
     livingBestLife: {
       eyebrow: string;

@@ -52,7 +52,19 @@ function mergeContent(stored: Partial<SiteContent> | null | undefined): SiteCont
       howIDoIt: {
         ...defaults.method.howIDoIt,
         ...stored.method?.howIDoIt,
-        dna: stored.method?.howIDoIt?.dna ?? defaults.method.howIDoIt.dna,
+        dna: (stored.method?.howIDoIt?.dna ?? defaults.method.howIDoIt.dna).map(
+          (item, index) => {
+            const fallback = defaults.method.howIDoIt.dna[index];
+            return {
+              title: item.title ?? fallback?.title ?? "DNA",
+              detail: item.detail ?? fallback?.detail ?? "",
+              image:
+                item.image ||
+                fallback?.image ||
+                "/images/dna/research.jpg",
+            };
+          },
+        ),
       },
       livingBestLife: {
         ...defaults.method.livingBestLife,
