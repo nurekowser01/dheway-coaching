@@ -991,11 +991,11 @@ export function SiteCanvas({
                       )
                     }
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-ink/80 via-ink/45 to-transparent px-2.5 pb-3 pt-10">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-ink/75 via-ink/35 to-transparent px-2.5 pb-10 pt-2.5">
                     <EditableText
                       as="p"
                       editing={editing}
-                      className="pointer-events-auto text-center font-display text-sm leading-snug text-stone md:text-base"
+                      className="pointer-events-auto text-right font-display text-sm leading-snug text-stone md:text-base"
                       value={area.title}
                       onChange={(title) =>
                         patch((prev) => {

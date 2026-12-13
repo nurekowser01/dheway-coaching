@@ -12,7 +12,7 @@ Repo: https://github.com/nurekowser01/dheway-coaching
 - Hero background fix — `AnimatedImage` no longer forces `relative` over hero `absolute inset-0` (fill image had collapsed to 0 height)
 - Credentials strip polish — Fraunces/ink proof band with vertical sage hairlines (under Who I Am), plus small color-coded icons (award / bars / heart / clock / globe) matched by label
 - DNA stepper detail cards — each of the 10 elements has a round atmospheric image with text wrapping via `shape-outside`; images live in `public/images/dna/` and are replaceable in admin
-- Living Best Life areas — text left / areas right; compact 2×3 photo tiles with live title overlays, desktop height matched to intro column; files in `public/images/areas/`, CMS-replaceable
+- Living Best Life areas — text left / areas right; compact 2×3 photo tiles with live title overlays in the top-right corner, desktop height matched to intro column; files in `public/images/areas/`, CMS-replaceable
 - System Explained pillars — round images alternate left/right with body text wrapping via `shape-outside`
 - About · Who I Am — replaced the tall rectangular headshot grid with a soft circular float portrait; title and body wrap around it via `shape-outside` (same pattern as DNA / pillars); removed the extra “About” eyebrow above the heading
 
