@@ -171,11 +171,10 @@ export function SiteCanvas({
                 }
               />
             </div>
-            <Eyebrow>About</Eyebrow>
             <EditableText
               as="h2"
               editing={editing}
-              className="mt-3 font-display text-3xl text-ink md:text-4xl"
+              className="font-display text-3xl text-ink md:text-4xl"
               value={about.whoIAm.title}
               onChange={(title) =>
                 patch((prev) => ({
