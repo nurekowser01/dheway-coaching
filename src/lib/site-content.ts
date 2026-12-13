@@ -167,7 +167,7 @@ export function getDefaultSiteContent(): SiteContent {
     images: {
       hero: "/images/climb.jpg",
       headshot: "/images/headshot.jpg",
-      origin: "/images/desert.jpg",
+      origin: "/images/origin.jpg",
       desert: "/images/desert.jpg",
       executive: "/images/executive.jpg",
       session: "/images/climb.jpg",

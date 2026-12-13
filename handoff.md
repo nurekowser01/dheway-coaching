@@ -15,7 +15,7 @@ Repo: https://github.com/nurekowser01/dheway-coaching
 - Living Best Life areas — text left / areas right; compact 2×3 photo tiles with live title overlays in the top-right corner, desktop height matched to intro column; files in `public/images/areas/`, CMS-replaceable
 - System Explained pillars — round images alternate left/right with body text wrapping via `shape-outside`
 - About · Who I Am — replaced the tall rectangular headshot grid with a soft circular float portrait; title and body wrap around it via `shape-outside` (same pattern as DNA / pillars); removed the extra “About” eyebrow above the heading
-- About · Why I Do It — soft circular float place image (`images.origin`, default desert atmosphere, CMS-replaceable); Origin title/body wrap around it; Work With Me stays text + CTA only
+- About · Why I Do It — soft circular float place image (`images.origin` → `/images/origin.jpg`, distinct from System Explained desert); CMS-replaceable; Work With Me stays text + CTA only
 
 ## Admin access (Edge)
 

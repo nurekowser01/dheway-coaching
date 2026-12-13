@@ -9,6 +9,7 @@ const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp"]);
 const SLOT_PATHS: Record<string, string> = {
   hero: "site/hero.webp",
   headshot: "site/headshot.webp",
+  origin: "site/origin.webp",
   desert: "site/desert.webp",
   executive: "site/executive.webp",
   session: "site/session.webp",
