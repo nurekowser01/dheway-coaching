@@ -13,6 +13,7 @@ import {
 export type SiteImages = {
   hero: string;
   headshot: string;
+  origin: string;
   desert: string;
   executive: string;
   session: string;
@@ -166,6 +167,7 @@ export function getDefaultSiteContent(): SiteContent {
     images: {
       hero: "/images/climb.jpg",
       headshot: "/images/headshot.jpg",
+      origin: "/images/desert.jpg",
       desert: "/images/desert.jpg",
       executive: "/images/executive.jpg",
       session: "/images/climb.jpg",

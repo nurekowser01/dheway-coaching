@@ -345,120 +345,150 @@ export function SiteCanvas({
           <div>
             <SectionEditBadge editing={editing} label="About · Why I Do It" />
             <Reveal>
-              <Eyebrow>Origin</Eyebrow>
-              <EditableText
-                as="h2"
-                editing={editing}
-                className="mt-3 font-display text-3xl text-ink md:text-4xl"
-                value={about.whyIDoIt.title}
-                onChange={(title) =>
-                  patch((prev) => ({
-                    ...prev,
-                    about: {
-                      ...prev.about,
-                      whyIDoIt: { ...prev.about.whyIDoIt, title },
-                    },
-                  }))
-                }
-              />
-            </Reveal>
-            <div className="mt-8 space-y-5">
-              {about.whyIDoIt.paragraphs.map((paragraph, index) => (
-                <div key={`why-${index}`}>
-                  <EditableText
-                    as="p"
+              <div className="overflow-hidden">
+                <div className="float-left mb-3 mr-4 h-40 w-40 overflow-hidden rounded-full border border-sage/25 shadow-[0_18px_40px_-28px_rgba(15,28,46,0.45)] [shape-outside:circle()] md:mb-4 md:mr-5 md:h-48 md:w-48">
+                  <EditableImage
+                    src={images.origin}
+                    alt="Place atmosphere for Edge Walker’s origin story"
+                    width={192}
+                    height={192}
+                    className="h-full w-full object-cover"
+                    wrapperClassName="relative h-full w-full overflow-hidden rounded-full"
+                    sizes="(max-width: 768px) 160px, 192px"
                     editing={editing}
-                    multiline
-                    className="text-base leading-relaxed text-muted md:text-lg"
-                    value={paragraph}
-                    onChange={(value) =>
-                      patch((prev) => {
-                        const paragraphs = [...prev.about.whyIDoIt.paragraphs];
-                        paragraphs[index] = value;
-                        return {
+                    onReplace={(file) =>
+                      replaceImage(file, "site/origin.webp", (url) =>
+                        patch((prev) => ({
                           ...prev,
-                          about: {
-                            ...prev.about,
-                            whyIDoIt: { ...prev.about.whyIDoIt, paragraphs },
-                          },
-                        };
-                      })
+                          images: { ...prev.images, origin: url },
+                        })),
+                      )
                     }
                   />
+                </div>
+                <Eyebrow>Origin</Eyebrow>
+                <EditableText
+                  as="h2"
+                  editing={editing}
+                  className="mt-3 font-display text-3xl text-ink md:text-4xl"
+                  value={about.whyIDoIt.title}
+                  onChange={(title) =>
+                    patch((prev) => ({
+                      ...prev,
+                      about: {
+                        ...prev.about,
+                        whyIDoIt: { ...prev.about.whyIDoIt, title },
+                      },
+                    }))
+                  }
+                />
+                <div className="mt-6 space-y-5">
+                  {about.whyIDoIt.paragraphs.map((paragraph, index) => (
+                    <div key={`why-${index}`}>
+                      <EditableText
+                        as="p"
+                        editing={editing}
+                        multiline
+                        className="text-base leading-relaxed text-muted md:text-lg"
+                        value={paragraph}
+                        onChange={(value) =>
+                          patch((prev) => {
+                            const paragraphs = [
+                              ...prev.about.whyIDoIt.paragraphs,
+                            ];
+                            paragraphs[index] = value;
+                            return {
+                              ...prev,
+                              about: {
+                                ...prev.about,
+                                whyIDoIt: {
+                                  ...prev.about.whyIDoIt,
+                                  paragraphs,
+                                },
+                              },
+                            };
+                          })
+                        }
+                      />
+                      <ListToolbar
+                        editing={editing}
+                        canRemove={about.whyIDoIt.paragraphs.length > 1}
+                        canMoveUp={index > 0}
+                        canMoveDown={
+                          index < about.whyIDoIt.paragraphs.length - 1
+                        }
+                        onMoveUp={() =>
+                          patch((prev) => ({
+                            ...prev,
+                            about: {
+                              ...prev.about,
+                              whyIDoIt: {
+                                ...prev.about.whyIDoIt,
+                                paragraphs: moveItem(
+                                  prev.about.whyIDoIt.paragraphs,
+                                  index,
+                                  -1,
+                                ),
+                              },
+                            },
+                          }))
+                        }
+                        onMoveDown={() =>
+                          patch((prev) => ({
+                            ...prev,
+                            about: {
+                              ...prev.about,
+                              whyIDoIt: {
+                                ...prev.about.whyIDoIt,
+                                paragraphs: moveItem(
+                                  prev.about.whyIDoIt.paragraphs,
+                                  index,
+                                  1,
+                                ),
+                              },
+                            },
+                          }))
+                        }
+                        onRemove={() =>
+                          patch((prev) => ({
+                            ...prev,
+                            about: {
+                              ...prev.about,
+                              whyIDoIt: {
+                                ...prev.about.whyIDoIt,
+                                paragraphs:
+                                  prev.about.whyIDoIt.paragraphs.filter(
+                                    (_, i) => i !== index,
+                                  ),
+                              },
+                            },
+                          }))
+                        }
+                      />
+                    </div>
+                  ))}
                   <ListToolbar
                     editing={editing}
-                    canRemove={about.whyIDoIt.paragraphs.length > 1}
-                    canMoveUp={index > 0}
-                    canMoveDown={index < about.whyIDoIt.paragraphs.length - 1}
-                    onMoveUp={() =>
+                    label="Add paragraph"
+                    onAdd={() =>
                       patch((prev) => ({
                         ...prev,
                         about: {
                           ...prev.about,
                           whyIDoIt: {
                             ...prev.about.whyIDoIt,
-                            paragraphs: moveItem(
-                              prev.about.whyIDoIt.paragraphs,
-                              index,
-                              -1,
-                            ),
-                          },
-                        },
-                      }))
-                    }
-                    onMoveDown={() =>
-                      patch((prev) => ({
-                        ...prev,
-                        about: {
-                          ...prev.about,
-                          whyIDoIt: {
-                            ...prev.about.whyIDoIt,
-                            paragraphs: moveItem(
-                              prev.about.whyIDoIt.paragraphs,
-                              index,
-                              1,
-                            ),
-                          },
-                        },
-                      }))
-                    }
-                    onRemove={() =>
-                      patch((prev) => ({
-                        ...prev,
-                        about: {
-                          ...prev.about,
-                          whyIDoIt: {
-                            ...prev.about.whyIDoIt,
-                            paragraphs: prev.about.whyIDoIt.paragraphs.filter(
-                              (_, i) => i !== index,
-                            ),
+                            paragraphs: [
+                              ...prev.about.whyIDoIt.paragraphs,
+                              "New paragraph",
+                            ],
                           },
                         },
                       }))
                     }
                   />
                 </div>
-              ))}
-              <ListToolbar
-                editing={editing}
-                label="Add paragraph"
-                onAdd={() =>
-                  patch((prev) => ({
-                    ...prev,
-                    about: {
-                      ...prev.about,
-                      whyIDoIt: {
-                        ...prev.about.whyIDoIt,
-                        paragraphs: [
-                          ...prev.about.whyIDoIt.paragraphs,
-                          "New paragraph",
-                        ],
-                      },
-                    },
-                  }))
-                }
-              />
-            </div>
+              </div>
+            </Reveal>
           </div>
           <div>
             <SectionEditBadge editing={editing} label="About · Work With Me" />
