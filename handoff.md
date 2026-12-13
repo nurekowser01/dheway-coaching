@@ -14,6 +14,7 @@ Repo: https://github.com/nurekowser01/dheway-coaching
 - DNA stepper detail cards — each of the 10 elements has a round atmospheric image with text wrapping via `shape-outside`; images live in `public/images/dna/` and are replaceable in admin
 - Living Best Life areas — text left / areas right; compact 2×3 photo tiles with live title overlays, desktop height matched to intro column; files in `public/images/areas/`, CMS-replaceable
 - System Explained pillars — round images alternate left/right with body text wrapping via `shape-outside`
+- About · Who I Am — replaced the tall rectangular headshot grid with a soft circular float portrait; title and body wrap around it via `shape-outside` (same pattern as DNA / pillars)
 
 ## Admin access (Edge)
 

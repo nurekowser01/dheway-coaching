@@ -149,27 +149,28 @@ export function SiteCanvas({
 
       <Section id="about" className="scroll-mt-header">
         <SectionEditBadge editing={editing} label="About · Who I Am" />
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
-          <Reveal>
-            <EditableImage
-              src={images.headshot}
-              alt="Edge Walker, coach for Dhe Way Coaching"
-              fill
-              className="object-cover"
-              wrapperClassName="relative aspect-[4/5] rounded-sm"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              editing={editing}
-              onReplace={(file) =>
-                replaceImage(file, "site/headshot.webp", (url) =>
-                  patch((prev) => ({
-                    ...prev,
-                    images: { ...prev.images, headshot: url },
-                  })),
-                )
-              }
-            />
-          </Reveal>
-          <Reveal delayMs={120}>
+        <Reveal>
+          <div className="overflow-hidden">
+            <div className="float-left mb-4 mr-5 h-52 w-52 overflow-hidden rounded-full border border-sage/25 shadow-[0_18px_40px_-28px_rgba(15,28,46,0.45)] [shape-outside:circle()] md:mb-5 md:mr-7 md:h-64 md:w-64">
+              <EditableImage
+                src={images.headshot}
+                alt="Edge Walker, coach for Dhe Way Coaching"
+                width={256}
+                height={256}
+                className="h-full w-full object-cover object-[center_20%]"
+                wrapperClassName="relative h-full w-full overflow-hidden rounded-full"
+                sizes="(max-width: 768px) 208px, 256px"
+                editing={editing}
+                onReplace={(file) =>
+                  replaceImage(file, "site/headshot.webp", (url) =>
+                    patch((prev) => ({
+                      ...prev,
+                      images: { ...prev.images, headshot: url },
+                    })),
+                  )
+                }
+              />
+            </div>
             <Eyebrow>About</Eyebrow>
             <EditableText
               as="h2"
@@ -283,8 +284,8 @@ export function SiteCanvas({
                 }
               />
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
         <Reveal delayMs={80}>
           {editing ? (
             <div className="mt-12 space-y-3">
